@@ -1,7 +1,16 @@
 import adapter from "@sveltejs/adapter-static";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
+import { readFileSync } from "node:fs";
 
 const base = process.env.BASE_PATH || "";
+const books = JSON.parse(
+  readFileSync(new URL("./src/lib/meta.json", import.meta.url), "utf8"),
+);
+const chapterEntries = Object.entries(books).flatMap(([book, translations]) =>
+  Object.entries(translations).flatMap(([translation, chapters]) =>
+    chapters.map((chapter) => `/read/${book}/${translation}/${chapter.slug}`),
+  ),
+);
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -22,6 +31,7 @@ const config = {
     prerender: {
       concurrency: 5,
       crawl: true,
+      entries: ["*", ...chapterEntries],
       handleHttpError: "warn",
     },
 
