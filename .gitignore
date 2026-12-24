@@ -1,0 +1,11 @@
+# Local API credentials
+.env
+
+# Generated site and build artifacts
+website/build/
+website/.svelte-kit/
+website/node_modules/
+website/static/assets/images/
+chapters_bn/**/*.partial.json
+__pycache__/
+*.py[cod]
