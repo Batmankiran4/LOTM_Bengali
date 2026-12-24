@@ -33,6 +33,7 @@ const config = {
       crawl: true,
       entries: ["*", ...chapterEntries],
       handleHttpError: "warn",
+      handleUnseenRoutes: "ignore",
     },
 
     alias: {
