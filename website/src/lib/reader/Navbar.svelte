@@ -87,10 +87,13 @@
   const chapterList = $derived.by(() => {
     const chapters = bookData[bookSlug]?.[navState.selectedTL] || [];
     const q = navState.searchQuery.toLowerCase();
-    return chapters.filter(
-      (ch: any) =>
-        ch.title.toLowerCase().includes(q) || ch.slug.toString().includes(q),
-    );
+    return [...chapters]
+      .sort((a: any, b: any) => Number(a.slug) - Number(b.slug))
+      .filter(
+        (ch: any) =>
+          ch.title.toLowerCase().includes(q) ||
+          ch.slug.toString().includes(q),
+      );
   });
 
   function toggleFullscreen() {

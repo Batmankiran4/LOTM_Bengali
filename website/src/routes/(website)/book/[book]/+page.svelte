@@ -50,12 +50,15 @@
   const chapters = $derived(book_meta[bookSlug]?.[selectedTL] || []);
 
   const filteredChapters = $derived(() => {
-    const list = chapters.filter(
-      (ch) =>
-        ch.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        ch.slug.toString().includes(searchQuery),
-    );
-    return isReversed ? [...list].reverse() : list;
+    const query = searchQuery.toLowerCase();
+    const list = chapters
+      .filter(
+        (ch) =>
+          ch.title.toLowerCase().includes(query) ||
+          ch.slug.toString().includes(query),
+      )
+      .sort((a, b) => Number(a.slug) - Number(b.slug));
+    return isReversed ? list.reverse() : list;
   });
 
   // --- Handlers ---
