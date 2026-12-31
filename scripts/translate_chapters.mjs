@@ -5,8 +5,8 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import process from "node:process";
 
-const DEFAULT_INPUT = "chapters/lotm/webnovel";
-const DEFAULT_OUTPUT = "chapters_bn/lotm/webnovel";
+const DEFAULT_INPUT = "chapters/coi/webnovel";
+const DEFAULT_OUTPUT = "chapters_bn/coi/webnovel";
 const DEFAULT_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 const MAX_CHUNK_CHARS = 6000;
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";

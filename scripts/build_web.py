@@ -169,6 +169,7 @@ async def main():
         "./chapters/lotm/oldtl/",
         "./chapters/coi/webnovel/",
         "./chapters_bn/lotm/webnovel/",
+        "./chapters_bn/coi/webnovel/",
     ]
 
     gh_group("Initialization")

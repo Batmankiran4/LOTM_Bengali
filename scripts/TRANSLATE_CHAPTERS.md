@@ -15,7 +15,7 @@ GEMINI_MODELS=gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1
 node scripts/translate_chapters.mjs
 ```
 
-By default, the command translates every `.md` file under `chapters/lotm/webnovel` and writes matching files under `chapters_bn/lotm/webnovel`. It translates chapter titles and prose, keeps the other YAML metadata intact, and changes the copied master metadata to Bengali. The English source files stay unchanged. Existing translated files are skipped when you rerun the translator.
+By default, the command translates every `.md` file under `chapters/coi/webnovel` and writes matching files under `chapters_bn/coi/webnovel`. It translates chapter titles and prose, keeps the other YAML metadata intact, and changes the copied master metadata to Bengali. The English source files stay unchanged. Existing translated files are skipped when you rerun the translator.
 
 After translation, run the site generator from the project root and then build the website:
 
@@ -25,7 +25,7 @@ Set-Location website
 npm run build
 ```
 
-The Bengali reading source will then appear in the LOTM source selector.
+The Bengali reading source will then appear in the Circle of Inevitability source selector.
 
 To choose a different source folder or output location:
 
