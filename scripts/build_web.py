@@ -138,6 +138,11 @@ async def convert_chapter(
         # Process Images
         html_content = process_html_images(html_content)
 
+        # Chapter markup can contain literal braces (for example EPUB metadata
+        # attributes). Escape them so Svelte renders them as text instead of
+        # parsing them as template expressions.
+        html_content = html_content.replace("{", "&#123;").replace("}", "&#125;")
+
         # Inject HTML into the Svelte template
         # FIX: Correctly target the placeholder
         final_svelte_content = template_str.replace("<!-- [DATA] -->", html_content)
