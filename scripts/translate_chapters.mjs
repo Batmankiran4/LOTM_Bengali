@@ -90,15 +90,59 @@ function separateFrontMatter(markdown) {
 }
 
 function getFrontMatterTitle(frontMatter) {
-  const match = frontMatter.match(/^title:\s*(.+?)\s*$/m);
-  if (!match) return "";
-  return match[1].replace(/^(['"])(.*)\1$/, "$2").replace(/''/g, "'").trim();
+  const lines = frontMatter.split(/\r?\n/);
+  const titleIndex = lines.findIndex((line) => /^title:\s*/.test(line));
+  if (titleIndex < 0) return "";
+
+  const scalar = lines[titleIndex].replace(/^title:\s*/, "").trim();
+  if (scalar) return unquoteYamlScalar(scalar);
+
+  for (let index = titleIndex + 1; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (line.trim() && !/^\s/.test(line)) break;
+    const text = line.match(/^\s+text:\s*(.*?)\s*$/);
+    if (text) return unquoteYamlScalar(text[1]);
+  }
+  return "";
+}
+
+function unquoteYamlScalar(value) {
+  const trimmed = value.trim();
+  if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    try {
+      return JSON.parse(trimmed);
+    } catch {
+      return trimmed.slice(1, -1);
+    }
+  }
+  if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
+    return trimmed.slice(1, -1).replace(/''/g, "'");
+  }
+  return trimmed;
 }
 
 function localizeFrontMatter(frontMatter, translatedTitle = "") {
   let result = frontMatter;
   if (translatedTitle) {
-    result = result.replace(/^title:\s*.*$/m, `title: ${JSON.stringify(translatedTitle.trim())}`);
+    const lines = result.split(/\r?\n/);
+    const titleIndex = lines.findIndex((line) => /^title:\s*/.test(line));
+    if (titleIndex >= 0) {
+      const scalar = lines[titleIndex].replace(/^title:\s*/, "").trim();
+      if (scalar) {
+        lines[titleIndex] = `title: ${JSON.stringify(translatedTitle.trim())}`;
+      } else {
+        for (let index = titleIndex + 1; index < lines.length; index += 1) {
+          const line = lines[index];
+          if (line.trim() && !/^\s/.test(line)) break;
+          const text = line.match(/^(\s+text:\s*).*$/);
+          if (text) {
+            lines[index] = `${text[1]}${JSON.stringify(translatedTitle.trim())}`;
+            break;
+          }
+        }
+      }
+      result = lines.join("\n");
+    }
   }
   return result
     .replace(/^metaTl:\s*.*$/m, "metaTl: Bengali")
